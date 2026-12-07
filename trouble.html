@@ -53,7 +53,7 @@
         <div class="btn-group">
             <button class="btn" onclick="go('water')">💧 水柱/水霧無法切換</button>
             <button class="btn" onclick="go('v_move')">↕️ 砲塔無法垂直作動</button>
-            <button class="btn" onclick="go('h_move')">↔️ 砲塔無法水平作動</button>
+            <button class="btn" onclick="go('h_move')">↔️ 砲塔水平不動／轉向過頭</button>
             <button class="btn" onclick="go('control')">🎮 無法操控機器人</button>
             <button class="btn" onclick="go('video')">📹 影像無法呈現</button>
             <button class="btn" onclick="go('gas')">⚠️ 五用氣體偵測儀異常</button>
@@ -82,46 +82,14 @@
         <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>確認馬達動力傳動組</div>
         <p class="current-task">確認水柱/水霧馬達接線</p>
         <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成水柱/水霧切換')">正常 (YES)</button>
+            <button class="btn btn-yes" onclick="showEnd('若實際切換仍異常，接續水柱／水霧電路檢測。', 'sop21.html')">正常 (YES)</button>
             <button class="btn btn-no" onclick="showEnd('診斷：線路異常，請重新接線。')">異常 (NO)</button>
         </div>
     </div>
 
-    <div id="v_move" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>主選單</div>
-        <p class="current-task">手動調整至上/下死點，並確認近接開關燈號</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成砲塔垂直作動')">燈號亮起 (YES)</button>
-            <button class="btn btn-no" onclick="go('v_move_2')">燈號未亮 (NO)</button>
-        </div>
-    </div>
-    <div id="v_move_2" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>調整死點確認燈號</div>
-        <p class="current-task">查修線路</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成砲塔垂直作動')">恢復正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：更換近接開關。', 'sop12.html')">仍不正常 (NO)</button>
-        </div>
-    </div>
-
-    <div id="h_move" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>主選單</div>
-        <p class="current-task">手動調整砲塔瞄子至中心位置，確認限位開關狀態</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成砲塔水平作動')">正常 (YES)</button>
-            <button class="btn btn-no" onclick="go('h_move_2')">異常 (NO)</button>
-        </div>
-    </div>
-    <div id="h_move_2" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>調整中心位置確認限位開關</div>
-        <p class="current-task">查修線路</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成砲塔水平作動')">恢復正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：更換限位開關。', 'sop11.html')">仍不正常 (NO)</button>
-        </div>
-    </div>
-
-    <div id="control" class="step-card">
+    <div id="v_move" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">重新操作後，瞄子上下動作與上下限位是否均正常？</p><div class="btn-group"><button class="btn" onclick="showEnd('垂直動作及上下限位已確認。')">均正常</button><button class="btn" onclick="showEnd('由遙控器、控制訊號及垂直馬達開始檢測。', 'sop17.html')">無法上下作動</button><button class="btn" onclick="showEnd('先核對實車感測器版本與判讀依據。', 'sop20.html')">近接開關燈號或限位異常</button></div></div>
+<div id="h_move" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">砲塔水平轉向的現象是什麼？</p><div class="btn-group"><button class="btn" onclick="showEnd('停止操作。確認限位開關座損壞後依 SOP-11 處理，修後驗收左右停止功能。', 'sop11.html')">到限位仍不停</button><button class="btn" onclick="showEnd('記錄左右指令反應，檢查遙控、控制訊號與水平驅動線路；確認控制盒故障後再更換。', 'sop8.html')">完全無法水平轉動</button><button class="btn" onclick="showEnd('已確認水平作動與兩側停止功能。')">左右作動與停止皆正常</button></div></div>
+<div id="control" class="step-card">
         <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>主選單</div>
         <p class="current-task">確認機器人/遙控器電源是否開啟</p>
         <div class="btn-group">
@@ -162,65 +130,13 @@
         </div>
     </div>
 
-    <div id="video" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>主選單</div>
-        <p class="current-task">鏡頭燈號確認 / 平板頻道確認 / 行動裝置影像確認</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成影像投影')">正常 (YES)</button>
-            <button class="btn btn-no" onclick="go('video_2')">異常 (NO)</button>
-        </div>
-    </div>
-    <div id="video_2" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>影像預檢</div>
-        <p class="current-task">查修線路</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成影像投影')">恢復正常 (YES)</button>
-            <button class="btn btn-no" onclick="go('video_3')">仍無影像 (NO)</button>
-        </div>
-    </div>
-    <div id="video_3" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>線路查修</div>
-        <p class="current-task">確認 IO 控制盒故障並完成更換後，影像是否恢復？</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成影像投影')">恢復正常 (YES)</button>
-            <button class="btn btn-no" onclick="go('video_4')">仍無影像 (NO)</button>
-        </div>
-    </div>
-    <div id="video_4" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>更換 IO 控制盒</div>
-        <p class="current-task">產品工程師 IP 確認</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成影像投影')">確認正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：更換博遠主機')">確認異常 (NO)</button>
-        </div>
-    </div>
-
-    <div id="gas" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>主選單</div>
-        <p class="current-task">檢查濾管／濾嘴／濾棉</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：正常偵測氣體')">恢復正常 (YES)</button>
-            <button class="btn btn-no" onclick="go('gas_2')">仍不正常 (NO)</button>
-        </div>
-    </div>
-    <div id="gas_2" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>濾管檢查</div>
-        <p class="current-task">檢查五用氣體偵測儀電量</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="go('gas_3')">電量充沛 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：請先將儀器充飽電。')">電量不足 (NO)</button>
-        </div>
-    </div>
-    <div id="gas_3" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>電量檢查</div>
-        <p class="current-task">檢查手機 Wi-Fi 與遙控箱平板連線狀況</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：正常傳輸參數')">連線正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：更換 IO 控制盒。', 'sop14.html')">連線異常 (NO)</button>
-        </div>
-    </div>
-
-    <div id="light" class="step-card">
+    <div id="video" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">平板 App 有顯示 CH1～CH3 頻道嗎？</p><div class="btn-group"><button class="btn" onclick="showEnd('選取所在分隊及頻道，退出後確認畫面。', 'sop3.html')">沒有出現頻道</button><button class="btn" onclick="go('video_source')">有頻道，繼續確認影像</button></div></div>
+<div id="video_source" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">哪一種影像異常？</p><div class="btn-group"><button class="btn" onclick="showEnd('比對熱顯像儀指示燈與訊號狀態，確認實際畫面恢復。', 'sop16.html')">只有熱顯無畫面</button><button class="btn" onclick="go('video_power')">可見光或多路無畫面</button><button class="btn" onclick="showEnd('平板已顯示預期影像。')">影像已恢復</button></div></div>
+<div id="video_power" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">手機與五用是否也無法充電？</p><div class="btn-group"><button class="btn" onclick="showEnd('檢查供電、線組及接頭。經檢測確認 IO 控制盒故障後，進入更換流程。', 'sop14.html')">充電也異常</button><button class="btn" onclick="showEnd('核對分隊、頻道、行動裝置影像及網路設定。仍無影像時，記錄異常頻道與燈號交產品工程師確認。', 'sop3.html')">充電正常或尚未確認</button></div></div>
+<div id="gas" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">五用氣體偵測儀出現哪一種異常？</p><div class="btn-group"><button class="btn" onclick="showEnd('核對充電線、接點、手機充電及機器人供電。確認 IO 盒故障後再更換。', 'sop14.html')">儀器無法充電</button><button class="btn" onclick="go('gas_data')">有電，但資料傳不出去</button><button class="btn" onclick="go('gas_sample')">儀器取樣異常</button></div></div>
+<div id="gas_data" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">手機 App 是否收到五用的即時讀值？</p><div class="btn-group"><button class="btn" onclick="showEnd('檢查五用與手機的藍牙連線，並確認 App 已連到該台儀器。')">手機沒有讀值</button><button class="btn" onclick="showEnd('核對手機網路與接收端，再比對分隊及資料更新時間。仍異常時記錄最後接收時間交產品工程師。')">手機有讀值</button></div></div>
+<div id="gas_sample" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">依儀器手冊檢查濾管、濾嘴、濾棉及電量後，是否恢復取樣？</p><div class="btn-group"><button class="btn" onclick="showEnd('確認儀器正常取樣。')">取樣已恢復</button><button class="btn" onclick="showEnd('記錄儀器警示，依該型號維修程序處理。')">仍異常</button></div></div>
+<div id="light" class="step-card">
         <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>主選單</div>
         <p class="current-task">確認遙控器開啟方式 (搖頭開關向左開啟)</p>
         <div class="btn-group">
@@ -228,16 +144,8 @@
             <button class="btn btn-no" onclick="go('light_2')">仍不會亮 (NO)</button>
         </div>
     </div>
-    <div id="light_2" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>遙控開關確認</div>
-        <p class="current-task">查修線路 (A-圓燈/B-方燈)</p>
-        <div class="btn-group">
-            <button class="btn btn-yes" onclick="showEnd('診斷結果：完成車燈開啟')">恢復正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：更換圓燈或方燈。', 'sop09.html')">仍不正常 (NO)</button>
-        </div>
-    </div>
-
-    <div id="result" class="step-card">
+    <div id="light_2" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">哪一種燈無法點亮？</p><div class="btn-group"><button class="btn" onclick="showEnd('依車體端供電結果區分燈具、線路與供電異常。', 'sop9.html')">砲塔圓燈</button><button class="btn" onclick="showEnd('記錄方燈位置、是否單燈異常，依對應方燈線路圖查修；無對應工法時交產品工程師。')">方燈</button></div></div>
+<div id="result" class="step-card">
         <h2>診斷建議與分析：</h2>
         <div class="result-box">
             <p id="result-text"></p>
@@ -319,3 +227,4 @@
 </script>
 </body>
 </html>
+
