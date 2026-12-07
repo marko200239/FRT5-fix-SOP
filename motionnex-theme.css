@@ -499,3 +499,72 @@ body > .back-btn {
         border: 0 !important;
     }
 }
+
+@media screen {
+    :root {
+        color-scheme: dark;
+        --mn-bg: #0d141c;
+        --mn-surface: #202d3a;
+        --mn-muted: #b7c5d2;
+        --mn-border: #48596a;
+        --mn-purple: #eef3f7;
+        --mn-red: #ff8790;
+        --mn-panel: #16222d;
+    }
+
+    body > .container, body > .portal-container,
+    body > .main-container, body > .sop-container {
+        background: var(--mn-panel) !important;
+    }
+
+    td, .header-card, .step-page, .step-section, .instruction, .test-steps,
+    input[type="text"], input[type="search"], #searchInput {
+        background: var(--mn-surface) !important;
+        color: var(--mn-purple) !important;
+    }
+
+    .instruction-text, .test-steps li, .step, .header-card p,
+    .step strong, .instruction strong, .test-steps strong, .header-card strong {
+        color: var(--mn-purple) !important;
+    }
+
+    .meta-line, .category-tag {
+        background: #293747 !important;
+        color: #d5e1eb !important;
+    }
+
+    .img-desc, .image-label, .img-label, .page-indicator, .page-num,
+    figcaption, input::placeholder { color: var(--mn-muted) !important; }
+
+    .btn, .back-btn, .nav-btn, .back-home-btn, .back-portal-btn,
+    button:not(.btn-yes):not(.btn-no):not(.mode-btn) {
+        background: #334657 !important;
+        border-color: #617587 !important;
+        color: #fff !important;
+    }
+
+    .btn-yes, .normal, .completion-check, .check-box, .result {
+        background: #17382d !important;
+        color: #b8f5d3 !important;
+        border-color: #4c9576 !important;
+    }
+
+    .btn-no, .warning, .danger-box, .abnormal {
+        background: #44262e !important;
+        color: #ffd4d8 !important;
+        border-color: #b86673 !important;
+    }
+
+    .pending { background: #403320 !important; color: #ffe2aa !important; }
+    .btn:hover, .back-btn:hover, .nav-btn:hover, .back-home-btn:hover,
+    .back-portal-btn:hover, button:not(.btn-yes):not(.btn-no):not(.mode-btn):hover,
+    .mn-quicknav a:hover, .mn-quicknav a:focus-visible,
+    .sop-btn, .video-item.active, .mode-btn.active, .btn-next {
+        background: #853446 !important;
+        color: #fff !important;
+    }
+
+    .container a:not([class]) { color: #92d6ff; }
+    :focus-visible { outline: 3px solid #8ddfff !important; outline-offset: 2px; }
+    .container img, .sop-container img { background-color: #fff; }
+}
