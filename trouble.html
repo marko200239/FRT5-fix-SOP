@@ -58,6 +58,10 @@
             <button class="btn" onclick="go('video')">📹 影像無法呈現</button>
             <button class="btn" onclick="go('gas')">⚠️ 五用氣體偵測儀異常</button>
             <button class="btn" onclick="go('light')">💡 車燈 (圓/方燈) 不會亮</button>
+            <button class="btn" onclick="go('track')">履帶破損或鬆緊無法調整</button>
+            <button class="btn" onclick="go('mechanical')">砲塔自行擺頭、瞄子歪斜或外部零件受損</button>
+            <button class="btn" onclick="go('battery')">無法開機或充電後續航明顯縮短</button>
+            <button class="btn" onclick="go('mobile')">行動網路、SIM 卡或錄影下載</button>
             <button class="btn" onclick="location.href='index.html'" style="margin-top:20px; color:var(--text-sub);">🏠 返回首頁</button>
         </div>
     </div>
@@ -71,11 +75,13 @@
         </div>
     </div>
     <div id="water_2" class="step-card">
-        <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>確認遙控器電源</div>
-        <p class="current-task">手動確認馬達動力傳動組</p>
+        <div class="prev-step-box">返回上一步</div>
+        <p class="current-task">下達水柱／水霧切換指令後，觀察到什麼？</p>
         <div class="btn-group">
-            <button class="btn btn-yes" onclick="go('water_3')">正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：確認壞掉，請更換零件。', 'sop7.html')">故障 (NO)</button>
+            <button class="btn" onclick="showEnd('依 SOP-07 檢查傳動組。確認故障後才更換，修後複測兩種模式。', 'sop7.html')">有馬達聲，但瞄子沒有伸縮</button>
+            <button class="btn" onclick="showEnd('由維修人員依 SOP-22 檢測並恢復原接線，再複測切換功能。', 'sop22.html')">維修人員已確認繼電器作動，馬達仍無動作</button>
+            <button class="btn" onclick="go('water_3')">沒有馬達聲或尚未確認</button>
+            <button class="btn" onclick="showEnd('兩種模式均已複測，記錄本次檢查結果。')">水柱與水霧已能正常切換</button>
         </div>
     </div>
     <div id="water_3" class="step-card">
@@ -83,11 +89,11 @@
         <p class="current-task">確認水柱/水霧馬達接線</p>
         <div class="btn-group">
             <button class="btn btn-yes" onclick="showEnd('若實際切換仍異常，接續水柱／水霧電路檢測。', 'sop21.html')">正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('診斷：線路異常，請重新接線。')">異常 (NO)</button>
+            <button class="btn btn-no" onclick="showEnd('依對應線路圖確認異常接點，斷電修復後複測水柱與水霧切換。')">異常 (NO)</button>
         </div>
     </div>
 
-    <div id="v_move" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">重新操作後，瞄子上下動作與上下限位是否均正常？</p><div class="btn-group"><button class="btn" onclick="showEnd('垂直動作及上下限位已確認。')">均正常</button><button class="btn" onclick="showEnd('由遙控器、控制訊號及垂直馬達開始檢測。', 'sop17.html')">無法上下作動</button><button class="btn" onclick="showEnd('先核對實車感測器版本與判讀依據。', 'sop20.html')">近接開關燈號或限位異常</button></div></div>
+    <div id="v_move" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">重新操作後，瞄子上下動作與上下限位是否均正常？</p><div class="btn-group"><button class="btn" onclick="showEnd('垂直動作及上下限位已確認。')">均正常</button><button class="btn" onclick="showEnd('由遙控器、控制訊號及垂直馬達開始檢測。', 'sop17.html')">無法上下作動</button><button class="btn" onclick="go('sensor')">近接開關燈號或限位異常</button></div></div>
 <div id="h_move" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">砲塔水平轉向的現象是什麼？</p><div class="btn-group"><button class="btn" onclick="showEnd('停止操作。確認限位開關座損壞後依 SOP-11 處理，修後驗收左右停止功能。', 'sop11.html')">到限位仍不停</button><button class="btn" onclick="showEnd('記錄左右指令反應，檢查遙控、控制訊號與水平驅動線路；確認控制盒故障後再更換。', 'sop8.html')">完全無法水平轉動</button><button class="btn" onclick="showEnd('已確認水平作動與兩側停止功能。')">左右作動與停止皆正常</button></div></div>
 <div id="control" class="step-card">
         <div class="prev-step-box"><span class="prev-step-label">上一步驟：</span>主選單</div>
@@ -126,7 +132,7 @@
         <p class="current-task">測試馬達及輸出線路；完成修復後，是否恢復正常？</p>
         <div class="btn-group">
             <button class="btn btn-yes" onclick="showEnd('診斷結果：正常操控機器人')">恢復正常 (YES)</button>
-            <button class="btn btn-no" onclick="showEnd('建議：更換底盤控制盒，若仍無效請執行治具測試。', 'sop13.html')">仍不正常 (NO)</button>
+            <button class="btn btn-no" onclick="showEnd('先以對應治具檢測底盤控制盒，確認故障後依 SOP-13 更換，再複測行走控制。', 'sop13.html')">仍不正常 (NO)</button>
         </div>
     </div>
 
@@ -145,6 +151,60 @@
         </div>
     </div>
     <div id="light_2" class="step-card"><div class="prev-step-box">返回上一步</div><p class="current-task">哪一種燈無法點亮？</p><div class="btn-group"><button class="btn" onclick="showEnd('依車體端供電結果區分燈具、線路與供電異常。', 'sop9.html')">砲塔圓燈</button><button class="btn" onclick="showEnd('記錄方燈位置、是否單燈異常，依對應方燈線路圖查修；無對應工法時交產品工程師。')">方燈</button></div></div>
+    <div id="track" class="step-card">
+        <div class="prev-step-box">返回上一步</div>
+        <p class="current-task">停車檢查後，哪個部位有異常？</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showEnd('依 SOP-23 核對履帶規格與更換條件。裝妥後依手冊驗收履帶運轉。', 'sop23.html')">履帶本體破損或胎紋磨耗</button>
+            <button class="btn" onclick="showEnd('依 SOP-04 更換調整桿，再確認履帶鬆緊可正常調整。', 'sop4.html')">調整桿斷裂或已確認失去調整功能</button>
+            <button class="btn" onclick="showEnd('記錄異常側與調整桿狀況，交維修人員確認張力及損壞部位。')">履帶偏鬆，原因尚未確認</button>
+        </div>
+    </div>
+
+    <div id="mechanical" class="step-card">
+        <div class="prev-step-box">返回上一步</div>
+        <p class="current-task">哪個部位出現異常？</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showEnd('依序檢查遙控器數值、齒輪間隙及繼電器。修復後確認行走時砲塔能維持方向。', 'sop18.html')">行走時，未下指令砲塔卻自行擺頭</button>
+            <button class="btn" onclick="showEnd('依 SOP-19 檢查管束與連接環。修後確認瞄子固定且水柱／水霧切換順暢。', 'sop19.html')">瞄子歪斜或鬆動</button>
+            <button class="btn" onclick="showEnd('核對管束與支架的損壞位置，修後確認熱顯固定及畫面穩定。', 'sop2.html')">熱顯支架晃動或管束斷裂</button>
+            <button class="btn" onclick="showEnd('依 SOP-15 核對觀景窗並更換，修後確認安裝與熱顯畫面。', 'sop15.html')">熱顯觀景窗玻璃破損</button>
+            <button class="btn" onclick="showEnd('確認受損件為感知灑水頭，依 SOP-01 處理並完成手冊驗收。', 'sop1.html')">感知灑水頭遭撞傷</button>
+            <button class="btn" onclick="showEnd('依位置圖辨認砲塔維修蓋、接線盒蓋 A 或 B，再核對對應零件與固定情形。', 'sop24.html')">維修蓋或接線盒蓋破損、遺失</button>
+            <button class="btn" onclick="showEnd('檢查固定座及固定點；確認固定座損壞後依 SOP-05 更換並檢查穩固性。', 'sop5.html')">遙控器固定座破裂或鬆脫</button>
+        </div>
+    </div>
+
+    <div id="battery" class="step-card">
+        <div class="prev-step-box">返回上一步</div>
+        <p class="current-task">電源異常目前確認到哪一步？</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showEnd('依 SOP-06 核對電池並更換。修後確認可正常開機與充電，再複測原先的續航問題。', 'sop6.html')">已確認鉛酸電池蓄電能力不足</button>
+            <button class="btn" onclick="showEnd('記錄充電情形與面板反應，請維修人員檢查電源接點、電池及開關線組後再決定更換項目。')">無法開機，原因尚未確認</button>
+            <button class="btn" onclick="go('control')">可以開機，但無法操控</button>
+        </div>
+    </div>
+
+    <div id="mobile" class="step-card">
+        <div class="prev-step-box">返回上一步</div>
+        <p class="current-task">要處理哪一端？</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showEnd('確認平板端需要換卡後，依影片操作，再於平板確認行動網路連線。', 'sop25.html')">遙控箱平板需要更換 SIM 卡</button>
+            <button class="btn" onclick="showEnd('確認機器人端需要換卡後，依影片操作，再確認該機器人恢復連線。', 'sop26.html')">機器人本體需要更換 SIM 卡</button>
+            <button class="btn" onclick="showEnd('分別確認平板與機器人端的連線狀態，記錄受影響設備、地點及發生時間，再追查中斷端。')">網路中斷，尚未確認原因</button>
+            <button class="btn" onclick="showEnd('依 BoviLive 教學選取設備與錄影時段。下載後開啟檔案，確認畫面和時間符合需求。', 'sop27.html')">需要查找或下載既有錄影</button>
+            <button class="btn" onclick="go('video')">需要排查即時影像</button>
+        </div>
+    </div>
+
+    <div id="sensor" class="step-card">
+        <div class="prev-step-box">返回上一步</div>
+        <p class="current-task">近接開關目前的檢查結果為何？</p>
+        <div class="btn-group">
+            <button class="btn" onclick="showEnd('依 SOP-20 核對實車版本與判讀依據；線色或腳位尚未確認時，交產品工程師核對。', 'sop20.html')">燈號或限位異常，原因待查</button>
+            <button class="btn" onclick="showEnd('依 SOP-12 更換後，確認感應與對應限位停止功能。', 'sop12.html')">已確認近接開關本體損壞</button>
+        </div>
+    </div>
 <div id="result" class="step-card">
         <h2>診斷建議與分析：</h2>
         <div class="result-box">
@@ -155,6 +215,7 @@
             <p style="text-align:center; font-size:0.8rem; color:var(--text-sub);">點擊上方按鈕前往對應維修網頁</p>
         </div>
         <div class="btn-group" style="margin-top:20px;">
+            <button class="btn" onclick="backStep()">返回上一步</button>
             <button class="btn" onclick="location.reload()">🔄 重新診斷</button>
             <button class="btn" onclick="go('start')">🏠 返回選單</button>
         </div>
@@ -215,7 +276,7 @@
     document.querySelectorAll('.prev-step-box').forEach(box => {
         box.setAttribute('role', 'button');
         box.setAttribute('tabindex', '0');
-        box.setAttribute('aria-label', `返回${box.innerText.replace('上一步驟：', '').trim()}`);
+        box.setAttribute('aria-label', box.innerText.includes('上一步驟：') ? `返回${box.innerText.replace('上一步驟：', '').trim()}` : '返回上一步');
         box.addEventListener('click', backStep);
         box.addEventListener('keydown', event => {
             if (event.key === 'Enter' || event.key === ' ') {
