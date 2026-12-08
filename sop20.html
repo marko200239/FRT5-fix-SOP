@@ -9,16 +9,38 @@
         .container { max-width: 800px; margin: auto; background: #1a1a1a; padding: 25px; border-radius: 12px; border-top: 6px solid #d32f2f; }
         h1 { color: #d32f2f; border-bottom: 2px solid #333; padding-bottom: 10px; }
         .meter { background: #000; color: #0f0; padding: 15px; border-radius: 8px; border: 2px solid #333; font-family: monospace; }
+    table{width:100%;border-collapse:collapse}th,td{border:1px solid #666;padding:.35em;text-align:left}li{margin-bottom:.6em}@media(max-width:600px){body{padding:8px}.container{padding:12px}table{font-size:.85rem}}
     </style>
     <link rel="stylesheet" href="motionnex-theme.css?v=a4ddf88">
     <script src="motionnex-theme.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>SOP 20：近接開關判斷（帶電量測）</h1>
-        <div class="warning">⚠️ 本項為 24 V DC 帶電量測，僅限熟悉電表操作的人員執行。量測前確認電表檔位及量程，避免表筆短接；若線路破損或端子鬆脫，應先斷電處理。</div>
-        <h2>工程待確認項目</h2><p>原稿與網站記載的線色及量測點不同。請記錄實車感測器型號、接頭編號、上下限位位置與 LED 狀態，交由產品工程師核對該版本的供電、共地、訊號腳位及觸發電壓。</p><p>取得核定接線圖及判讀表後再量測。確認開關損壞，可接續 <a href="sop12.html">SOP-12 近接開關更換</a>。</p>
-<a href="sop_list.html" class="back-btn">⬅ 返回 SOP 目錄</a>
-    </div>
+<main class="container">
+<h1>SOP-20　瞄子上下限位近接開關量測</h1>
+<p>瞄子無法上下作動、橘燈持續亮起，或到達限位仍不停時，上限與下限兩只開關要分別檢查。</p>
+<h2>1　辨認測點與測試條件</h2>
+<p>停止作動、隔離驅動動力，依維修程序支撐瞄子，防止意外轉動或落下。檢查感應片是否對準、固定螺母是否鬆動，以及接頭有無進水或破損。若曾越過限位，先停用垂直操作。</p>
+<p>核對實車感測器型號、接頭編號、腳位視圖方向、供電範圍、輸出型式與觸發判定值。現有文件的線色記載不一致。腳位或測試條件未確認時，先記錄瞄子位置、開關位置與橘燈狀態，由產品工程師核對接線圖後再接表。</p>
+<h2>2　先量供電</h2>
+<ol><li>由熟悉帶電量測的人員操作。黑表筆插 COM，紅表筆插 V 孔，選直流電壓 V⎓；手動量程選高於額定電壓的檔位。帶電時不可使用電流、電阻或蜂鳴導通檔。</li>
+<li>以下適用於已確認有獨立電源、0 V 與輸出的感測器。兩線式或其他接法依該型號測試圖。斷電時使用測試轉接線，保持原車負載連接。黑筆接圖面指定的感測器 0 V，紅筆接感測器電源正端。不得以未核實的車殼接點代替 0 V。</li>
+<li>確認人員、表線遠離活動範圍，驅動仍隔離，再依維修程序送控制電源。記錄供電電壓並比對該型號規格。若缺電、極性相反或供電不穩，先斷電檢查供電線、回路及接頭。</li></ol>
+<h2>3　再量輸出，對照橘燈與控制器輸入</h2>
+<ol><li>斷電後將表筆移至圖面指定的輸出端及參考端。若圖面指定對 0 V 量測，黑筆接該 0 V、紅筆接輸出。確認接妥再送控制電源。</li>
+<li>在驅動隔離下，依核定靜態測試方法，使感應片依序離開、進入、再離開感應範圍。無法安全建立兩種狀態時使用核定治具。禁止將手伸入作動區或短接限位訊號。</li>
+<li>每種狀態都記下橘燈、輸出電壓及控制器顯示的限位輸入（若可讀取）。與該型號常開／常閉及輸出規格比對。上限量完再測下限。單次讀到 24 V 或看到亮燈，均不足以判定開關損壞。</li></ol>
+<table><caption>實測紀錄（電壓單位 V）</caption><thead><tr><th>開關／感應片位置</th><th>供電</th><th>橘燈</th><th>輸出</th><th>控制器輸入</th></tr></thead><tbody><tr><th scope="row">上限／離開</th><td>＿＿</td><td>＿＿</td><td>＿＿</td><td>＿＿</td></tr>
+<tr><th scope="row">上限／進入</th><td>＿＿</td><td>＿＿</td><td>＿＿</td><td>＿＿</td></tr>
+<tr><th scope="row">上限／再離開</th><td>＿＿</td><td>＿＿</td><td>＿＿</td><td>＿＿</td></tr>
+<tr><th scope="row">下限／離開</th><td>＿＿</td><td>＿＿</td><td>＿＿</td><td>＿＿</td></tr>
+<tr><th scope="row">下限／進入</th><td>＿＿</td><td>＿＿</td><td>＿＿</td><td>＿＿</td></tr>
+<tr><th scope="row">下限／再離開</th><td>＿＿</td><td>＿＿</td><td>＿＿</td><td>＿＿</td></tr></tbody></table>
+<h2>4　按結果排查</h2>
+<ul><li><strong>供電正常，燈號與輸出都沒有預期變化：</strong>檢查感應片位置、間距及固定狀態，再核對接頭與輸出負載。經適用治具確認開關故障後，依 <a href="sop12.html">SOP-12 更換近接開關</a>。</li>
+<li><strong>橘燈會變，輸出不符規格：</strong>複核輸出型式、常開／常閉、量測參考端與負載，再查訊號線。進行導通檢查前須斷電，依圖隔離線束兩端。</li>
+<li><strong>感測器輸出正常，控制器狀態未變：</strong>依圖比對控制器輸入端電壓。兩端不一致，查中間線束與接頭；兩端一致，交工程人員確認輸入通道與設定。</li>
+<li><strong>控制器已收到限位，瞄子仍不停：</strong>立即停用垂直操作，保留方向、位置及讀值，交工程人員檢查停止控制。</li></ul>
+<h2>5　修後驗收</h2><p>斷電取下測試線，復原接頭、保護蓋與集線盒。依驗收程序清空作動範圍，分別確認上行到上限停止、下行到下限停止，且能依設計反向離開限位。任一項未通過，停止使用並保留紀錄。</p>
+<a href="trouble.html" class="back-btn">返回故障診斷</a>　<a href="sop_list.html" class="back-btn">返回 SOP 目錄</a></main>
 </body>
 </html>
